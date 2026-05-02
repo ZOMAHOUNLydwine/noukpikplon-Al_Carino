@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #FBFFE2;
+  --color-brand-primary: #2E7300;
+  --color-brand-container: #84FB42;
+  --color-brand-secondary: #006B99;
+  --color-brand-text: #313C0F;
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Helvetica Neue', Arial, sans-serif;
+}
+
+@utility bento-shadow {
+  box-shadow: 0 4px 20px rgba(46, 115, 0, 0.08);
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(46, 115, 0, 0.1);
+}
+
+@utility sidebar-gradient {
+  background: linear-gradient(180deg, #2E7300 0%, #1A4200 100%);
+}
+
+@utility neon-text {
+  color: var(--color-brand-container);
+  text-shadow: 0 0 10px rgba(132, 251, 66, 0.4);
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}

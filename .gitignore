@@ -1,0 +1,75 @@
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+*.iml
+*.ipr
+*.iws
+.project
+.settings/
+.classpath
+.factorypath
+
+# Python (API)
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/.pytest_cache/
+**/venv/
+**/env/
+**/.env
+**/.venv
+**/build/
+**/dist/
+**/*.egg-info/
+
+# Node.js (Admin)
+**/node_modules/
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/.pnp*
+**/.pnp.js
+**/coverage/
+**/dist/
+**/build/
+**/.next/
+**/.cache/
+
+# Flutter (Lingua)
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/build/
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/ios/Flutter/.last_build_id
+**/*.symbols
+**/*.map.json
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Local logs
+*.log

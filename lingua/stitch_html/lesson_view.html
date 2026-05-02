@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#fbffe2",
+                    "surface": "#fbffe2",
+                    "tertiary-fixed": "#ff9810",
+                    "tertiary-container": "#ff9810",
+                    "secondary-fixed": "#a3d8ff",
+                    "tertiary-dim": "#834b00",
+                    "on-primary": "#ffffff",
+                    "background": "#fbffe2",
+                    "secondary-container": "#a3d8ff",
+                    "on-error-container": "#520c00",
+                    "primary-dim": "#286500",
+                    "inverse-primary": "#84fb42",
+                    "surface-container-highest": "#ddf19f",
+                    "primary-fixed": "#84fb42",
+                    "surface-container-low": "#f3ffca",
+                    "on-primary-fixed": "#1a4700",
+                    "on-tertiary-fixed": "#281300",
+                    "on-surface": "#313c0f",
+                    "primary": "#2e7300",
+                    "surface-tint": "#2e7300",
+                    "primary-fixed-dim": "#76ec33",
+                    "on-error": "#ffffff",
+                    "on-background": "#313c0f",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#b2bf85",
+                    "inverse-surface": "#0b1000",
+                    "inverse-on-surface": "#95a36b",
+                    "primary-container": "#84fb42",
+                    "secondary": "#006b99",
+                    "on-secondary-fixed-variant": "#00567c",
+                    "on-tertiary-fixed-variant": "#573000",
+                    "tertiary-fixed-dim": "#ed8b00",
+                    "error": "#be2d06",
+                    "outline": "#798651",
+                    "secondary-dim": "#005e87",
+                    "surface-container": "#eafbb2",
+                    "secondary-fixed-dim": "#80ccff",
+                    "error-container": "#f95630",
+                    "on-secondary-fixed": "#003852",
+                    "on-secondary-container": "#004c6e",
+                    "surface-variant": "#ddf19f",
+                    "on-primary-container": "#245c00",
+                    "on-tertiary-container": "#4b2800",
+                    "error-dim": "#b92902",
+                    "surface-dim": "#d7ec96",
+                    "surface-container-high": "#e4f6a9",
+                    "on-primary-fixed-variant": "#296700",
+                    "on-surface-variant": "#5d6938",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#945500",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .lesson-gradient-primary {
+            background: linear-gradient(135deg, #2e7300 0%, #84fb42 100%);
+        }
+        .progress-track-gradient {
+            background: linear-gradient(90deg, #006b99 0%, #80ccff 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container min-h-screen flex flex-col">
+<!-- Top Navigation Area (Manual Shell for Transactional Context) -->
+<header class="fixed top-0 w-full z-50 flex items-center px-6 h-16 gap-6 bg-surface/80 backdrop-blur-md">
+<button class="text-on-surface-variant hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<!-- Progress Bar Track -->
+<div class="flex-grow h-4 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full w-[65%] progress-track-gradient rounded-full"></div>
+</div>
+<!-- Health Indicator -->
+<div class="flex items-center gap-2 px-3 py-1 bg-error-container/10 rounded-full">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-headline font-extrabold text-error">5</span>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center px-6 pt-24 pb-32 max-w-4xl mx-auto w-full">
+<!-- Question Prompt Section -->
+<div class="w-full text-center mb-12">
+<p class="text-on-surface-variant font-headline font-bold text-lg mb-2 uppercase tracking-widest">Select the correct image</p>
+<h1 class="text-4xl md:text-5xl font-headline font-extrabold text-primary flex items-center justify-center gap-4">
+<span class="material-symbols-outlined text-4xl" data-icon="volume_up">volume_up</span>
+                el perro
+            </h1>
+</div>
+<!-- Choice Grid (Asymmetric Bento Style) -->
+<div class="grid grid-cols-2 gap-4 md:gap-6 w-full">
+<!-- Choice 1: The Cat -->
+<button class="group relative aspect-square bg-surface-container-low rounded-lg p-4 transition-all duration-200 hover:bg-surface-container-high active:scale-95 flex flex-col items-center justify-center border-b-8 border-transparent focus:outline-none focus:ring-4 focus:ring-primary-container">
+<div class="absolute -top-4 -left-2 bg-surface-container-highest px-3 py-1 rounded-full text-xs font-bold font-headline text-on-surface-variant shadow-sm group-hover:scale-110 transition-transform">1</div>
+<div class="w-3/4 aspect-square mb-4 rounded-xl overflow-hidden bg-white/50 p-2">
+<img alt="Cat illustration" class="w-full h-full object-cover rounded-lg" data-alt="whimsical 3D digital art of a fluffy orange ginger cat sitting playfully with large expressive eyes and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd8jyLcBkbcz1Ffa-QI8nOZ9aX8UVzcnnvUCsUcNPXhCbQmKPnc7xqgtoYZtXsO397gH1OCNXXbXMuyMATfakEeWvY0sROO7u3olCoLHUPXdvtfBo8r4ikBG4WJDaU7eSg4GYEv-bGSgrH8I7ZclQILVCzO6UXJfTsccxZKpy_UH5ilPtP5p4lRu_ZIWMBT2XcfO2JNXqQmUXUTvZ74czBd8JG3MIeGnPQyv8RvjlTCWC0lXxmBFA4lWPEfcV4c4lpZntntgT0Lxaz"/>
+</div>
+<span class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">el gato</span>
+</button>
+<!-- Choice 2: The Dog (Correct One - Visual focus) -->
+<button class="group relative aspect-square bg-surface-container-low rounded-lg p-4 transition-all duration-200 hover:bg-surface-container-high active:scale-95 flex flex-col items-center justify-center border-b-8 border-primary-container focus:outline-none focus:ring-4 focus:ring-primary-container ring-4 ring-primary-container">
+<div class="absolute -top-4 -left-2 bg-primary-container px-3 py-1 rounded-full text-xs font-bold font-headline text-on-primary-container shadow-sm group-hover:scale-110 transition-transform">2</div>
+<div class="w-3/4 aspect-square mb-4 rounded-xl overflow-hidden bg-white/50 p-2">
+<img alt="Dog illustration" class="w-full h-full object-cover rounded-lg" data-alt="vibrant 3D character design of a happy golden retriever puppy with tongue out sitting on a bright lawn under sunny sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeAC7TS5SJe5YBnaTRKhKb9mQXrnA06gsgamtGwbDvaH_EvC0cQ1aP5RMQ5gWh92XTrxxI1mP2rSErrZ9kSzYGWZ1q2RaoNu4pHVOzxLmQEPslP5N_isqdrTEG4vonu6w6nKa8qAq2sjNhVA0KIp4FRjNBjBykMSvdxsTYdJ2o8u9S1jnnA5TzdTbjtGZbtOqPFck5V6Wid7iLvPjEj9b4Nh10dm-aZ1bjzBemakH3ag3Fb6c1hrwyG59cupb1tLQNMO6b5mdi02B_"/>
+</div>
+<span class="font-headline font-bold text-xl text-primary transition-colors">el perro</span>
+<div class="absolute -bottom-1 right-2 translate-y-1/2">
+<div class="bg-primary-container text-on-primary-container p-1 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</button>
+<!-- Choice 3: The Bird -->
+<button class="group relative aspect-square bg-surface-container-low rounded-lg p-4 transition-all duration-200 hover:bg-surface-container-high active:scale-95 flex flex-col items-center justify-center border-b-8 border-transparent focus:outline-none focus:ring-4 focus:ring-primary-container">
+<div class="absolute -top-4 -left-2 bg-surface-container-highest px-3 py-1 rounded-full text-xs font-bold font-headline text-on-surface-variant shadow-sm group-hover:scale-110 transition-transform">3</div>
+<div class="w-3/4 aspect-square mb-4 rounded-xl overflow-hidden bg-white/50 p-2">
+<img alt="Bird illustration" class="w-full h-full object-cover rounded-lg" data-alt="colorful 3D stylized tropical bird perching on a branch with soft blurred forest background and vibrant teal feathers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEJk1l2KoyP8ePWcZ54rwD_F4Eix1ZSGGaPEDGLv8rK-txQYvm_NS-qk41uEfwR3XneVD3AhBK8DYuttD-3Gc1dCfFn1v9OVDWyK6ck_7l0xh-yAiV6_f2GCc-773pIhhIUdKGBT6nb2D-OCZfPNycgHlvFrS9RCb0FEmwvoTp22ItMlQP8XUx40xE8O2mo8PqKiGKPM-gQyyB0xFV0Yaw9XlRfnr8R9J0nJxaQdxms7-RUbGc3lslUh8fd0QJ0Mu6H6Sr_sIM5Y39"/>
+</div>
+<span class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">el pájaro</span>
+</button>
+<!-- Choice 4: The Rabbit -->
+<button class="group relative aspect-square bg-surface-container-low rounded-lg p-4 transition-all duration-200 hover:bg-surface-container-high active:scale-95 flex flex-col items-center justify-center border-b-8 border-transparent focus:outline-none focus:ring-4 focus:ring-primary-container">
+<div class="absolute -top-4 -left-2 bg-surface-container-highest px-3 py-1 rounded-full text-xs font-bold font-headline text-on-surface-variant shadow-sm group-hover:scale-110 transition-transform">4</div>
+<div class="w-3/4 aspect-square mb-4 rounded-xl overflow-hidden bg-white/50 p-2">
+<img alt="Rabbit illustration" class="w-full h-full object-cover rounded-lg" data-alt="chibi style 3D rabbit nibbling a carrot in a meadow with soft morning light and pastel background colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1h2ZgyQipCaG8MgEfYFbS6AbKuJy4I_e0NWmEXlGnr047xlxcmCJ1-uLK0A6hUX4itDU9JkwTm490ZlmcoyMXyI6UEeyqavQUYDas6OWUTy5YrLva2-lM_tUDj4CvaMzaRrL40bMxXE66XmC2QK4knV_S66dTrk8bP7LWsyCvgCNSVXw5bNeDfbOw3m5M-DbJnlzmicwHbElfsyHvE2i4WT-51rfEyPxiTKH_xe8ZPcsILAVkIEXhempSXATQ9GgszQOm6SrdY0s6"/>
+</div>
+<span class="font-headline font-bold text-xl text-on-surface group-hover:text-primary transition-colors">el conejo</span>
+</button>
+</div>
+</main>
+<!-- Bottom Footer Logic (Correct Selection State) -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-low p-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+<!-- Quick Feedback Message (Desktop only or Slide-in) -->
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 bg-primary-container flex items-center justify-center rounded-full shadow-lg">
+<span class="material-symbols-outlined text-4xl text-on-primary-container" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h3 class="font-headline font-black text-2xl text-primary leading-tight">Excellent!</h3>
+<p class="text-primary-dim font-medium">You identified the word correctly.</p>
+</div>
+</div>
+<!-- Main Action CTA -->
+<button class="lesson-gradient-primary text-on-primary w-full md:w-64 py-5 rounded-xl font-headline font-extrabold text-xl shadow-[0_12px_24px_rgba(46,115,0,0.3)] active:scale-95 transition-all uppercase tracking-widest">
+            Check
+        </button>
+</footer>
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Get Started | Kinetic Language</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#fbffe2",
+                    "surface": "#fbffe2",
+                    "tertiary-fixed": "#ff9810",
+                    "tertiary-container": "#ff9810",
+                    "secondary-fixed": "#a3d8ff",
+                    "tertiary-dim": "#834b00",
+                    "on-primary": "#ffffff",
+                    "background": "#fbffe2",
+                    "secondary-container": "#a3d8ff",
+                    "on-error-container": "#520c00",
+                    "primary-dim": "#286500",
+                    "inverse-primary": "#84fb42",
+                    "surface-container-highest": "#ddf19f",
+                    "primary-fixed": "#84fb42",
+                    "surface-container-low": "#f3ffca",
+                    "on-primary-fixed": "#1a4700",
+                    "on-tertiary-fixed": "#281300",
+                    "on-surface": "#313c0f",
+                    "primary": "#2e7300",
+                    "surface-tint": "#2e7300",
+                    "primary-fixed-dim": "#76ec33",
+                    "on-error": "#ffffff",
+                    "on-background": "#313c0f",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#b2bf85",
+                    "inverse-surface": "#0b1000",
+                    "inverse-on-surface": "#95a36b",
+                    "primary-container": "#84fb42",
+                    "secondary": "#006b99",
+                    "on-secondary-fixed-variant": "#00567c",
+                    "on-tertiary-fixed-variant": "#573000",
+                    "tertiary-fixed-dim": "#ed8b00",
+                    "error": "#be2d06",
+                    "outline": "#798651",
+                    "secondary-dim": "#005e87",
+                    "surface-container": "#eafbb2",
+                    "secondary-fixed-dim": "#80ccff",
+                    "error-container": "#f95630",
+                    "on-secondary-fixed": "#003852",
+                    "on-secondary-container": "#004c6e",
+                    "surface-variant": "#ddf19f",
+                    "on-primary-container": "#245c00",
+                    "on-tertiary-container": "#4b2800",
+                    "error-dim": "#b92902",
+                    "surface-dim": "#d7ec96",
+                    "surface-container-high": "#e4f6a9",
+                    "on-primary-fixed-variant": "#296700",
+                    "on-surface-variant": "#5d6938",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#945500",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #fbffe2;
+            color: #313c0f;
+        }
+        .text-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface min-h-screen pb-40 overflow-x-hidden">
+<!-- Suppressed Navigation Shell for Focused Onboarding Journey -->
+<main class="max-w-4xl mx-auto px-6 pt-12 relative flex flex-col items-center">
+<!-- Playful Mascot / Hero Section -->
+<div class="flex flex-col items-center mb-16 gap-8 w-full">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-container rounded-full opacity-20 blur-2xl group-hover:opacity-40 transition duration-500"></div>
+<div class="w-48 h-48 md:w-56 md:h-56 relative rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center shadow-2xl">
+<img alt="Kinetic Language Mascot" class="w-full h-full object-contain" data-alt="a friendly bright green stylized owl mascot with large expressive eyes wearing a tiny graduate cap and holding a book, vibrant 3D render style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCSSUzb8fLZeL6SZ1LMKUkxx5Zz_xu20zb3jF29Ku7rNgLgjxCRixW7fv0OCBoXzWoJV__o2Q_vYpONcKhitAv9ADyoz2ui3f4qQud_tB22SC3t3f4arpikIbOB9KWZWVWdaSjhmuvUYR7FvutcrjRFe0qlc9sWYBoXrzAB4SCJ6Cxa3SJNzlf-GuRUVyJBTll7TG7Giom6hZr-57Nc4Td64cFz6-A5RKTd9J-5b4fq4l2aTwA8XSaFiUBYMvyXUrytuyyPcfHCcCz"/>
+</div>
+<!-- Speech Bubble -->
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 md:translate-x-0 md:-right-24 md:left-auto bg-surface-container-lowest p-5 rounded-xl shadow-[0_12px_24px_rgba(49,60,15,0.08)] border-b-4 border-r-4 border-outline-variant/20 max-w-[200px] z-10">
+<p class="text-body-m font-bold text-on-surface leading-tight text-center">Welcome! Which adventure shall we start today?</p>
+</div>
+</div>
+<div class="text-center">
+<h1 class="text-headline text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface mb-4">
+                    Choose Your <span class="text-primary italic">Kinetic</span> Path
+                </h1>
+<p class="text-on-surface-variant text-lg font-medium max-w-md mx-auto">Join over 100 million learners and start your journey with a new language today.</p>
+</div>
+</div>
+<!-- Section 1: Language Selection (Bento Grid Style) -->
+<section class="mb-16 w-full">
+<h2 class="text-headline text-2xl font-bold mb-8 text-center">I want to learn...</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-3xl mx-auto">
+<!-- Spanish -->
+<div class="group cursor-pointer bg-surface-container-low hover:bg-primary-container/30 rounded-lg p-6 flex flex-col items-center justify-center transition-all duration-300 transform hover:scale-[1.03] active:scale-95 shadow-sm border border-transparent hover:border-primary-container">
+<div class="w-16 h-16 mb-4 rounded-full overflow-hidden shadow-sm border border-outline-variant/10 flex items-center justify-center bg-white"><img alt="Spanish Flag" class="w-full h-full object-cover scale-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLa0dUEQKhGth2Jh05kOvrJVO1k7euiWMF_m4F9LRH7aAHkgf3ifOncn3WnfWGFtDVDkXT96yOWQTSnSwmWLH9Q0P4QwZv1bG8b_G-knzUiOP-TXrEfM-MMjup8XgzYlEtgk3o2xOZ4Wg6w27aimAo3vE5yhxAIBiSV_Br0hCOV2EhakGCVE8fLOvJ_CP47Z9hL6LNH3ZKTVtT1uMAANk1Se7KUdk9yVDVqKeDGKK33nAlwIhGvXL5lTZfnjV2ulbQVV314UfaKuqp"/></div>
+<span class="text-headline text-lg font-bold">Spanish</span>
+<span class="text-body-s font-medium text-on-surface-variant">24M Learners</span>
+</div>
+<!-- French -->
+<div class="group cursor-pointer bg-surface-container-low hover:bg-primary-container/30 rounded-lg p-6 flex flex-col items-center justify-center transition-all duration-300 transform hover:scale-[1.03] active:scale-95 shadow-sm border border-transparent hover:border-primary-container">
+<div class="w-16 h-16 mb-4 rounded-full overflow-hidden shadow-sm border border-outline-variant/10 flex items-center justify-center bg-white"><img alt="French Flag" class="w-full h-full object-cover scale-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn2JnBF2WcLJzJzb8wFVwcSH6Z97XTJ1cJ2JCa_q6fDYn22fFeXFuh_mU_iQBdXYk4guSBzfoAJVfbut6Yhb9TagE0idRWMhQqSaCYBBqGwHG5Ib7c6F5Jd4hVceUxogfK1OEGQ4GYXgLJXW0zirPperyQ9kX-sDhJBO1yFrrS-JSRHJXVUwQHCzY-oX5PcniJnR2NV1flI7RU4RsMe63Sv7MQ_KVSs2C9wO_o7bJCE5Be7qjHp4TQtNnJFIQ5Zz3ZX9qRJuGL-6uD"/></div>
+<span class="text-headline text-lg font-bold">French</span>
+<span class="text-body-s font-medium text-on-surface-variant">15M Learners</span>
+</div>
+<!-- Japanese -->
+<div class="group cursor-pointer bg-primary-container text-on-primary-container rounded-lg p-6 flex flex-col items-center justify-center ring-4 ring-primary ring-opacity-20 transition-all duration-300 transform hover:scale-[1.03] active:scale-95 shadow-xl border border-primary/20">
+<div class="w-16 h-16 mb-4 rounded-full overflow-hidden shadow-sm border border-outline-variant/10 flex items-center justify-center bg-white"><img alt="Japanese Flag" class="w-full h-full object-cover scale-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6WgJbCpE1lSmzJeg6h4Vs5N9Mojx9hSWVBaedhIeYBMF-i4qeqkjrNGZMTA6M00Uet0UyV99qmvuxt5PmR72LlZRQDF4_mI8-BOLaP2ZgHDkxAsqNYRXXz6EyS79kORlVeDkN4dTDMSkxojj19ga6bkECrWEBvjWfA9UjHYrUOSDe5Y6VK6h0GAisJ9hFuhCV4U3ClcGKIpt-pfgqDqq4y5ZQnPhTBnT1CiS0I52bW5gPuzGVuhbh4taKThYOfLrdT_uJQ-UhkPgo"/></div>
+<span class="text-headline text-lg font-bold">Japanese</span>
+<span class="text-body-s font-medium opacity-80">Selected</span>
+</div>
+<!-- German -->
+<div class="group cursor-pointer bg-surface-container-low hover:bg-primary-container/30 rounded-lg p-6 flex flex-col items-center justify-center transition-all duration-300 transform hover:scale-[1.03] active:scale-95 shadow-sm border border-transparent hover:border-primary-container">
+<div class="w-16 h-16 mb-4 rounded-full overflow-hidden shadow-sm border border-outline-variant/10 flex items-center justify-center bg-white"><img alt="German Flag" class="w-full h-full object-cover scale-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwJ3V1w1kRdGNmjakugbzzTpCL052BVMzvClDukbUHTfaayY-wuZwydqmWWx-KraWwNfsKM7VPfoMNBmAzBM6f1L7rrnVdPRVymCReI8-3n0rBvMwYbX48JZXKXNkTXSaJ1n26lMSpXUCbhwkqVt3TVsD3kbcw22x7Xc6OfJ1clJT1LJXDI6B9Gdwc4t_hwaWokbNM7eP34UchiuwGKTlxzGbpNVpm2XYHDx2RJ1gejaHvkl3VG1IStdBtcLxvR4mn2RcOtF6FbLdT"/></div>
+<span class="text-headline text-lg font-bold">German</span>
+<span class="text-body-s font-medium text-on-surface-variant">9M Learners</span>
+</div>
+</div>
+<div class="flex justify-center mt-8">
+<button class="text-primary font-bold flex items-center gap-2 hover:underline">
+                    See more languages <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Section 2: Goal Setting -->
+<section class="mb-20 w-full">
+<h2 class="text-headline text-2xl font-bold mb-8 text-center">Pick a daily goal</h2>
+<div class="space-y-4 max-w-xl mx-auto">
+<!-- Casual -->
+<div class="group cursor-pointer flex items-center justify-between bg-surface-container-lowest p-6 rounded-lg border-2 border-outline-variant/10 hover:border-primary transition-all">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">coffee</span>
+</div>
+<div>
+<h3 class="text-headline text-xl font-bold">Casual</h3>
+<p class="text-body-m text-on-surface-variant">5 minutes / day</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary">radio_button_unchecked</span>
+</div>
+<!-- Regular -->
+<div class="group cursor-pointer flex items-center justify-between bg-surface-container-lowest p-6 rounded-lg border-2 border-primary ring-2 ring-primary/10 shadow-lg transition-all">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined">directions_run</span>
+</div>
+<div>
+<h3 class="text-headline text-xl font-bold">Regular</h3>
+<p class="text-body-m text-on-surface-variant">10 minutes / day</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" data-weight="fill">check_circle</span>
+</div>
+<!-- Serious -->
+<div class="group cursor-pointer flex items-center justify-between bg-surface-container-lowest p-6 rounded-lg border-2 border-outline-variant/10 hover:border-primary transition-all">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+<div>
+<h3 class="text-headline text-xl font-bold">Serious</h3>
+<p class="text-body-m text-on-surface-variant">15 minutes / day</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary">radio_button_unchecked</span>
+</div>
+<!-- Intense -->
+<div class="group cursor-pointer flex items-center justify-between bg-surface-container-lowest p-6 rounded-lg border-2 border-outline-variant/10 hover:border-primary transition-all">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">local_fire_department</span>
+</div>
+<div>
+<h3 class="text-headline text-xl font-bold">Intense</h3>
+<p class="text-body-m text-on-surface-variant">20 minutes / day</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary">radio_button_unchecked</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full p-6 bg-surface/80 backdrop-blur-xl flex justify-center items-center z-50 border-t border-outline-variant/10">
+<div class="max-w-4xl w-full flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-body-s font-bold uppercase tracking-widest text-on-surface-variant hidden md:block">Step 1 of 3: Your Foundation</p>
+<button class="w-full md:w-auto px-12 py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary text-headline text-xl font-extrabold rounded-xl shadow-[0_20px_40px_rgba(46,115,0,0.3)] hover:scale-105 active:scale-95 transition-all duration-200 uppercase tracking-widest">
+                Continue
+            </button>
+</div>
+</div>
+<!-- Background Decoration Elements -->
+<div class="fixed top-20 -left-20 w-64 h-64 bg-secondary-container/20 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-40 -right-20 w-96 h-96 bg-tertiary-container/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+</body></html>

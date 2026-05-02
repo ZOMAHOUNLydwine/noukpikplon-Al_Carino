@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoVibe - Listening Sprint</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be_Vietnam_Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#004c6e",
+                    "primary-fixed": "#84fb42",
+                    "surface-container": "#eafbb2",
+                    "surface-container-highest": "#ddf19f",
+                    "primary-container": "#84fb42",
+                    "on-secondary-fixed-variant": "#00567c",
+                    "tertiary-fixed": "#ff9810",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#0b1000",
+                    "secondary-fixed-dim": "#80ccff",
+                    "inverse-on-surface": "#95a36b",
+                    "on-tertiary-fixed": "#281300",
+                    "surface-dim": "#d7ec96",
+                    "primary-dim": "#286500",
+                    "secondary-fixed": "#a3d8ff",
+                    "tertiary": "#945500",
+                    "secondary-container": "#a3d8ff",
+                    "surface-tint": "#2e7300",
+                    "surface-variant": "#ddf19f",
+                    "on-primary-container": "#245c00",
+                    "on-secondary-fixed": "#003852",
+                    "primary-fixed-dim": "#76ec33",
+                    "surface-bright": "#fbffe2",
+                    "on-primary": "#ffffff",
+                    "error-container": "#f95630",
+                    "tertiary-fixed-dim": "#ed8b00",
+                    "secondary-dim": "#005e87",
+                    "on-surface": "#313c0f",
+                    "on-secondary": "#ffffff",
+                    "error-dim": "#b92902",
+                    "inverse-primary": "#84fb42",
+                    "error": "#be2d06",
+                    "background": "#fbffe2",
+                    "surface-container-high": "#e4f6a9",
+                    "tertiary-container": "#ff9810",
+                    "outline": "#798651",
+                    "on-primary-fixed": "#1a4700",
+                    "on-tertiary-container": "#4b2800",
+                    "on-error-container": "#520c00",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-dim": "#834b00",
+                    "on-tertiary-fixed-variant": "#573000",
+                    "surface-container-low": "#f3ffca",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#296700",
+                    "outline-variant": "#b2bf85",
+                    "surface": "#fbffe2",
+                    "secondary": "#006b99",
+                    "primary": "#2e7300",
+                    "on-background": "#313c0f",
+                    "on-surface-variant": "#5d6938"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Be Vietnam Pro"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Shell (Suppressed for focused task, custom header used instead) -->
+<header class="sticky top-0 z-50 px-6 py-4 flex items-center justify-between bg-surface-bright/80 backdrop-blur-xl">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">close</span>
+</button>
+<!-- Sprint Timer Bar -->
+<div class="flex-1 mx-6 h-3 bg-surface-container rounded-full overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-secondary to-secondary-fixed-dim w-[65%] rounded-full shadow-[0_0_12px_rgba(0,107,153,0.3)]"></div>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-tertiary-container rounded-full shadow-sm">
+<span class="material-symbols-outlined text-on-tertiary-container text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-headline font-bold text-on-tertiary-container text-sm tracking-tight">12 XP</span>
+</div>
+</header>
+<main class="max-w-2xl mx-auto px-6 pt-8 pb-32">
+<!-- Hero Instruction Section -->
+<div class="text-center mb-10">
+<h1 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight leading-tight mb-2">
+                Listening Sprint
+            </h1>
+<p class="text-on-surface-variant font-medium text-lg italic opacity-80">
+                "What exactly did they say?"
+            </p>
+</div>
+<!-- Kinetic Audio Centerpiece -->
+<section class="relative mb-12">
+<!-- Decorative Asymmetric Glow -->
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-primary-container/20 rounded-full blur-[80px] -z-10"></div>
+<div class="absolute -bottom-8 -right-8 w-48 h-48 bg-secondary-container/30 rounded-full blur-[60px] -z-10"></div>
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_32px_64px_rgba(49,60,15,0.06)] flex flex-col items-center border border-white/50">
+<!-- Visual Waveform Placeholder -->
+<div class="w-full flex items-end justify-center gap-1.5 h-24 mb-10 px-4">
+<div class="w-2 bg-secondary rounded-full h-[40%]"></div>
+<div class="w-2 bg-secondary/60 rounded-full h-[60%]"></div>
+<div class="w-2 bg-secondary rounded-full h-[85%]"></div>
+<div class="w-2 bg-secondary/40 rounded-full h-[55%]"></div>
+<div class="w-2 bg-secondary rounded-full h-[95%]"></div>
+<div class="w-2 bg-secondary/70 rounded-full h-[45%]"></div>
+<div class="w-2 bg-secondary rounded-full h-[75%]"></div>
+<div class="w-2 bg-secondary/50 rounded-full h-[65%]"></div>
+<div class="w-2 bg-secondary rounded-full h-[35%]"></div>
+</div>
+<!-- Main Play Action -->
+<button class="group relative w-24 h-24 flex items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-dim text-white shadow-[0_12px_24px_rgba(46,115,0,0.3)] hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+<p class="mt-6 font-headline font-bold text-secondary tracking-wide uppercase text-xs">
+                    Tap to replay
+                </p>
+</div>
+</section>
+<!-- Multiple Choice Grid -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Option 1 -->
+<button class="flex items-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors text-left group">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest text-on-surface font-headline font-bold mr-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                    A
+                </div>
+<span class="text-xl font-medium text-on-surface">The restaurant is closed today.</span>
+</button>
+<!-- Option 2 (Active/Selected State Example) -->
+<button class="flex items-center p-6 bg-secondary-container rounded-lg ring-4 ring-secondary/20 text-left group">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-secondary text-white font-headline font-bold mr-5">
+                    B
+                </div>
+<span class="text-xl font-bold text-on-secondary-container">The restaurant is close to the park.</span>
+</button>
+<!-- Option 3 -->
+<button class="flex items-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors text-left group">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest text-on-surface font-headline font-bold mr-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                    C
+                </div>
+<span class="text-xl font-medium text-on-surface">The reservation is for Tuesday.</span>
+</button>
+<!-- Option 4 -->
+<button class="flex items-center p-6 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors text-left group">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest text-on-surface font-headline font-bold mr-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                    D
+                </div>
+<span class="text-xl font-medium text-on-surface">We are resting at the park.</span>
+</button>
+</div>
+</main>
+<!-- Contextual Action Bar -->
+<div class="fixed bottom-0 left-0 w-full p-6 bg-surface-bright/90 backdrop-blur-2xl z-40 border-t border-outline-variant/10">
+<div class="max-w-2xl mx-auto flex items-center gap-4">
+<button class="flex-1 py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary-container font-headline font-extrabold text-xl rounded-xl shadow-[0_12px_32px_rgba(46,115,0,0.2)] hover:shadow-[0_16px_40px_rgba(46,115,0,0.3)] active:scale-95 transition-all uppercase tracking-wider">
+                Check Answer
+            </button>
+<button class="w-20 py-5 bg-surface-container-highest flex items-center justify-center rounded-xl hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 0;">flag</span>
+</button>
+</div>
+</div>
+<!-- Decorative Bottom Asset -->
+<div class="fixed -bottom-16 -left-16 w-64 h-64 opacity-10 pointer-events-none">
+<img alt="Decorative headphone icon" class="w-full h-full rotate-12" data-alt="Stylized 3D rendering of high-end headphones in vibrant lime green and electric blue colors with soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnz40_KUUcuGardccFuEaHm-WxBTAlJHbRFegfJEiEZCXNWY6ssygfgpaNbx4sR7P18-jM2fIL-Dz-CS8pe3t562mrb8rw_PFQV1ItY1b-8KD9fjoCnvh7HvDeXGsZ3sWyw3r2G7J2oappF90xeNYMaTbJP-czzPub-ASZQL2k76jaHVC4_agyqFMF1g9v3kysGZ4hRQGEZIuNYfKt1IITdAlRgPkGtb46tcmE59l7I2eclUJTmqlp7gxPfR7whk44nSwtkIdtpW00"/>
+</div>
+</body></html>
