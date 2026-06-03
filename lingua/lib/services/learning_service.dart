@@ -221,4 +221,40 @@ class LearningService {
       throw Exception('Erreur lors de la soumission du test');
     }
   }
+
+  static Future<Map<String, dynamic>> verifySpeakingPractice(int exerciseId, String filePath) async {
+    var request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$baseUrl/practice/speaking/$exerciseId/verify'),
+    );
+    request.headers['Authorization'] = 'Bearer ${AuthService.token}';
+    request.files.add(await http.MultipartFile.fromPath('file', filePath));
+
+    var streamedResponse = await request.send();
+    var response = await http.Response.fromStream(streamedResponse);
+
+    if (response.statusCode == 200) {
+      return json.decode(utf8.decode(response.bodyBytes));
+    } else {
+      throw Exception('Erreur lors de la vérification de la prononciation');
+    }
+  }
+
+  static Future<Map<String, dynamic>> verifySpeakingLesson(int exerciseId, String filePath) async {
+    var request = http.MultipartRequest(
+      'POST',
+      Uri.parse('$baseUrl/exercises/$exerciseId/verify-speaking'),
+    );
+    request.headers['Authorization'] = 'Bearer ${AuthService.token}';
+    request.files.add(await http.MultipartFile.fromPath('file', filePath));
+
+    var streamedResponse = await request.send();
+    var response = await http.Response.fromStream(streamedResponse);
+
+    if (response.statusCode == 200) {
+      return json.decode(utf8.decode(response.bodyBytes));
+    } else {
+      throw Exception('Erreur lors de la vérification de la prononciation de leçon');
+    }
+  }
 }

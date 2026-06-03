@@ -10,6 +10,13 @@ class ExerciseContent extends StatelessWidget {
   final TextEditingController translationController;
   final bool isRecording;
   final AudioPlayer? audioPlayer;
+  
+  // ASR Speaking Practice extensions
+  final bool isAnalyzing;
+  final Map<String, dynamic>? analysisResults;
+  final VoidCallback? onRecordStart;
+  final VoidCallback? onRecordEnd;
+  final VoidCallback? onPlayAudio;
 
   const ExerciseContent({
     Key? key,
@@ -20,6 +27,11 @@ class ExerciseContent extends StatelessWidget {
     required this.translationController,
     this.isRecording = false,
     this.audioPlayer,
+    this.isAnalyzing = false,
+    this.analysisResults,
+    this.onRecordStart,
+    this.onRecordEnd,
+    this.onPlayAudio,
   }) : super(key: key);
 
   @override
@@ -137,41 +149,169 @@ class ExerciseContent extends StatelessWidget {
   }
 
   Widget _buildSpeakInput() {
+    final phrase = exercise['correct_answer'] ?? exercise['question'] ?? '';
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const SizedBox(height: 40),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.all(40),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          width: double.infinity,
           decoration: BoxDecoration(
-            color: isRecording ? Colors.red.withOpacity(0.1) : AppColors.primary.withOpacity(0.1),
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: isRecording ? Colors.red : AppColors.primary,
-              width: 4,
-            ),
-            boxShadow: [
-              if (isRecording)
-                BoxShadow(color: Colors.red.withOpacity(0.3), blurRadius: 30, spreadRadius: 10)
+            color: AppColors.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: AppColors.outlineVariant.withOpacity(0.1)),
+            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 16)],
+          ),
+          child: Column(
+            children: [
+              const Text(
+                'PHRASE À PRONONCER :',
+                style: TextStyle(
+                  fontFamily: 'Plus Jakarta Sans',
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                  letterSpacing: 2,
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 16),
+              if (analysisResults == null)
+                Text(
+                  phrase,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: 'Plus Jakarta Sans',
+                    fontWeight: FontWeight.w900,
+                    fontSize: 28,
+                    height: 1.2,
+                    color: AppColors.onSurface,
+                  ),
+                )
+              else ...[
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
+                  children: (analysisResults!['words'] as List<dynamic>? ?? []).map<Widget>((w) {
+                    final String word = w['word'] ?? '';
+                    final String status = w['status'] ?? 'incorrect';
+                    final isCorrect = status == 'correct';
+                    return Text(
+                      word,
+                      style: TextStyle(
+                        fontFamily: 'Plus Jakarta Sans',
+                        fontWeight: FontWeight.bold,
+                        fontSize: 28,
+                        color: isCorrect ? AppColors.primary : AppColors.error,
+                        decoration: !isCorrect ? TextDecoration.underline : TextDecoration.none,
+                        decorationColor: AppColors.error,
+                        decorationThickness: 3,
+                      ),
+                    );
+                  }).toList(),
+                ),
+                if (analysisResults!['transcription'] != null && (analysisResults!['transcription'] as String).isNotEmpty) ...[
+                  const SizedBox(height: 20),
+                  const Divider(color: AppColors.outlineVariant, thickness: 0.5),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'TRANSCRIPTION :',
+                    style: TextStyle(
+                      fontFamily: 'Plus Jakarta Sans',
+                      fontWeight: FontWeight.bold,
+                      fontSize: 10,
+                      letterSpacing: 1.5,
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '"${analysisResults!['transcription']}"',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'Be Vietnam Pro',
+                      fontStyle: FontStyle.italic,
+                      fontSize: 16,
+                      color: AppColors.onSurface,
+                    ),
+                  ),
+                ]
+              ],
             ],
           ),
-          child: Icon(
-            isRecording ? Icons.mic : Icons.mic_none,
-            color: isRecording ? Colors.red : AppColors.primary,
-            size: 64,
-          ),
         ),
-        const SizedBox(height: 32),
-        Text(
-          isRecording ? 'ENREGISTREMENT EN COURS...' : 'Maintenez le bouton pour parler',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.5,
-            color: isRecording ? Colors.red : AppColors.primary,
+        const SizedBox(height: 48),
+        if (isAnalyzing)
+          const Column(
+            children: [
+              CircularProgressIndicator(color: AppColors.primary),
+              SizedBox(height: 16),
+              Text(
+                'Analyse de prononciation par Lingua AI...',
+                style: TextStyle(
+                  fontFamily: 'Be Vietnam Pro',
+                  fontSize: 14,
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+            ],
+          )
+        else ...[
+          GestureDetector(
+            onLongPressStart: isChecked ? null : (_) => onRecordStart?.call(),
+            onLongPressEnd: isChecked ? null : (_) => onRecordEnd?.call(),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              padding: const EdgeInsets.all(32),
+              decoration: BoxDecoration(
+                color: isRecording ? Colors.red.withOpacity(0.1) : AppColors.primary.withOpacity(0.1),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: isRecording ? Colors.red : AppColors.primary,
+                  width: 4,
+                ),
+                boxShadow: [
+                  if (isRecording)
+                    BoxShadow(color: Colors.red.withOpacity(0.3), blurRadius: 30, spreadRadius: 10)
+                ],
+              ),
+              child: Icon(
+                isRecording ? Icons.stop : Icons.mic,
+                color: isRecording ? Colors.red : AppColors.primary,
+                size: 48,
+              ),
+            ),
           ),
-        ),
+          const SizedBox(height: 24),
+          Text(
+            isRecording 
+              ? 'ENREGISTREMENT EN COURS...' 
+              : (analysisResults != null ? 'Maintenez pour ré-enregistrer' : 'Maintenez le bouton pour parler'),
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.5,
+              color: isRecording ? Colors.red : AppColors.primary,
+            ),
+          ),
+          if (analysisResults != null && onPlayAudio != null) ...[
+            const SizedBox(height: 16),
+            TextButton.icon(
+              onPressed: onPlayAudio,
+              icon: const Icon(Icons.volume_up, color: AppColors.secondary),
+              label: const Text(
+                'Écouter mon enregistrement',
+                style: TextStyle(
+                  fontFamily: 'Be Vietnam Pro',
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                  color: AppColors.secondary,
+                ),
+              ),
+            ),
+          ]
+        ],
       ],
     );
   }

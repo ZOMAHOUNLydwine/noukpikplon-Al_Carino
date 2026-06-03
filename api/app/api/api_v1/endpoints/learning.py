@@ -1,8 +1,13 @@
 import math
+import os
+import shutil
+import tempfile
 from typing import Any, List, Optional
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, File, UploadFile
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from app import crud, models, schemas, deps
+from app.services.audio import AudioASRService, MMS_DIR
 
 router = APIRouter()
 
@@ -727,6 +732,120 @@ def read_speaking_exercises(
     if difficulty:
         query = query.filter(models.learning.SpeakingExercise.difficulty == difficulty)
     return query.all()
+
+@router.post("/practice/speaking/{exercise_id}/verify")
+def verify_speaking_practice(
+    exercise_id: int,
+    file: UploadFile = File(...),
+    db: Session = Depends(deps.get_db),
+    current_user: models.User = Depends(deps.get_current_user),
+) -> Any:
+    """
+    Vérifie la prononciation de l'utilisateur pour un exercice de pratique libre.
+    """
+    exercise = db.query(models.learning.SpeakingExercise).filter(models.learning.SpeakingExercise.id == exercise_id).first()
+    if not exercise:
+        raise HTTPException(status_code=404, detail="Speaking exercise not found")
+        
+    suffix = os.path.splitext(file.filename)[1] if file.filename else ".wav"
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as temp_file:
+        shutil.copyfileobj(file.file, temp_file)
+        temp_path = temp_file.name
+        
+    try:
+        lang_code = "fr"
+        if current_user.learning_language_id:
+            lang_obj = db.query(models.learning.Language).filter(models.learning.Language.id == current_user.learning_language_id).first()
+            if lang_obj:
+                lang_code = lang_obj.code
+                
+        transcription = ""
+        is_fallback = False
+        
+        if lang_code in ["fon", "yor", "yo"] and not (os.path.exists(os.path.join(MMS_DIR, "config.json"))):
+            is_fallback = True
+        else:
+            transcription = AudioASRService.transcribe(temp_path, lang_code)
+            
+        analysis = AudioASRService.analyze_pronunciation(
+            transcription=transcription,
+            expected=exercise.text_to_speak,
+            is_fallback=is_fallback
+        )
+        
+        audio_url = AudioASRService.upload_to_cloudinary(temp_path)
+        
+        return {
+            "score": analysis["score"],
+            "words": analysis["words"],
+            "tip": analysis["tip"],
+            "transcription": analysis["transcription"],
+            "audio_url": audio_url
+        }
+    finally:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+
+@router.post("/exercises/{exercise_id}/verify-speaking")
+def verify_speaking_lesson(
+    exercise_id: int,
+    file: UploadFile = File(...),
+    db: Session = Depends(deps.get_db),
+    current_user: models.User = Depends(deps.get_current_user),
+) -> Any:
+    """
+    Vérifie la prononciation pour un exercice type SPEAK dans une leçon normale.
+    """
+    exercise = db.query(models.learning.Exercise).filter(models.learning.Exercise.id == exercise_id).first()
+    if not exercise:
+        raise HTTPException(status_code=404, detail="Exercise not found")
+        
+    if exercise.type != "SPEAK":
+        raise HTTPException(status_code=400, detail="Exercise is not of type SPEAK")
+        
+    suffix = os.path.splitext(file.filename)[1] if file.filename else ".wav"
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as temp_file:
+        shutil.copyfileobj(file.file, temp_file)
+        temp_path = temp_file.name
+        
+    try:
+        lang_code = "fr"
+        if exercise.lesson and exercise.lesson.section and exercise.lesson.section.language:
+            lang_code = exercise.lesson.section.language.code
+        elif current_user.learning_language_id:
+            lang_obj = db.query(models.learning.Language).filter(models.learning.Language.id == current_user.learning_language_id).first()
+            if lang_obj:
+                lang_code = lang_obj.code
+                
+        transcription = ""
+        is_fallback = False
+        
+        if lang_code in ["fon", "yor", "yo"] and not (os.path.exists(os.path.join(MMS_DIR, "config.json"))):
+            is_fallback = True
+        else:
+            transcription = AudioASRService.transcribe(temp_path, lang_code)
+            
+        expected_text = exercise.correct_answer or exercise.question
+        
+        analysis = AudioASRService.analyze_pronunciation(
+            transcription=transcription,
+            expected=expected_text,
+            is_fallback=is_fallback
+        )
+        
+        audio_url = AudioASRService.upload_to_cloudinary(temp_path)
+        
+        return {
+            "score": analysis["score"],
+            "words": analysis["words"],
+            "tip": analysis["tip"],
+            "transcription": analysis["transcription"],
+            "audio_url": audio_url,
+            "is_correct": analysis["score"] >= 60
+        }
+    finally:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
 
 @router.post("/practice/flashcards", response_model=schemas.learning.Flashcard)
 def create_flashcard(

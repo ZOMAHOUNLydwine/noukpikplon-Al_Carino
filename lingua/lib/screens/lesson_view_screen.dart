@@ -1,6 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:record/record.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'dart:async';
@@ -34,6 +36,12 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
   
   final AudioPlayer _audioPlayer = AudioPlayer();
   final AudioRecorder _audioRecorder = AudioRecorder();
+  
+  // ASR Speaking extensions
+  bool _isAnalyzing = false;
+  Map<String, dynamic>? _analysisResults;
+  String? _recordedPath;
+  bool _isPlaying = false;
   
   // To handle wrong answers repetition at the end
   final List<dynamic> _retryQueue = [];
@@ -95,6 +103,88 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
     super.dispose();
   }
 
+  Future<void> _startRecording() async {
+    try {
+      if (await _audioRecorder.hasPermission()) {
+        final tempDir = await getTemporaryDirectory();
+        final path = '${tempDir.path}/speak_lesson_temp.wav';
+        
+        final file = File(path);
+        if (await file.exists()) {
+          await file.delete();
+        }
+        
+        await _audioRecorder.start(
+          const RecordConfig(encoder: AudioEncoder.wav, sampleRate: 16000),
+          path: path,
+        );
+        setState(() {
+          _isRecording = true;
+          _recordedPath = path;
+          _analysisResults = null;
+        });
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Erreur permission micro : $e')),
+      );
+    }
+  }
+
+  Future<void> _stopRecording(int exerciseId) async {
+    try {
+      final path = await _audioRecorder.stop();
+      setState(() {
+        _isRecording = false;
+        _isAnalyzing = true;
+      });
+      
+      if (path != null) {
+        final result = await LearningService.verifySpeakingLesson(exerciseId, path);
+        setState(() {
+          _analysisResults = result;
+          _isAnalyzing = false;
+        });
+      }
+    } catch (e) {
+      setState(() => _isAnalyzing = false);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erreur d\'analyse : $e')),
+        );
+      }
+    }
+  }
+
+  Future<void> _playRecording() async {
+    if (_isPlaying) {
+      await _audioPlayer.stop();
+      setState(() => _isPlaying = false);
+      return;
+    }
+
+    final playPath = _recordedPath ?? _analysisResults?['audio_url'];
+    if (playPath != null) {
+      setState(() => _isPlaying = true);
+      
+      _audioPlayer.onPlayerComplete.listen((event) {
+        if (mounted) {
+          setState(() => _isPlaying = false);
+        }
+      });
+
+      if (playPath.startsWith('http')) {
+        await _audioPlayer.play(UrlSource(playPath));
+      } else {
+        await _audioPlayer.play(DeviceFileSource(playPath));
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Aucun audio disponible.')),
+      );
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -151,8 +241,7 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
       final target = currentEx['correct_answer'].toString().trim().toLowerCase();
       correct = input == target;
     } else if (type == 'SPEAK') {
-      // Mock pronunciation verification for now
-      correct = true;
+      correct = _analysisResults?['is_correct'] ?? false;
     }
     
     setState(() {
@@ -189,6 +278,10 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
         _selectedIndex = null;
         _isChecked = false;
         _translationController.clear();
+        _analysisResults = null;
+        _isAnalyzing = false;
+        _recordedPath = null;
+        _isPlaying = false;
       });
     } else if (_retryQueue.isNotEmpty) {
       // Start retrying wrong ones
@@ -199,6 +292,10 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
         _selectedIndex = null;
         _isChecked = false;
         _translationController.clear();
+        _analysisResults = null;
+        _isAnalyzing = false;
+        _recordedPath = null;
+        _isPlaying = false;
       });
     } else {
       // Finished!
@@ -369,6 +466,11 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
                       translationController: _translationController,
                       isRecording: _isRecording,
                       audioPlayer: _audioPlayer,
+                      isAnalyzing: _isAnalyzing,
+                      analysisResults: _analysisResults,
+                      onRecordStart: _startRecording,
+                      onRecordEnd: () => _stopRecording(currentEx['id']),
+                      onPlayAudio: _playRecording,
                     ),
                   ],
                 ),
@@ -452,6 +554,10 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
   }
 
   Widget _buildFooter() {
+    final currentEx = _exercises.isNotEmpty ? _exercises[_currentIndex] : null;
+    final type = currentEx?['type'] ?? 'IMAGE_SELECT';
+    final canVerify = type == 'SPEAK' ? (_analysisResults != null) : (_selectedIndex != null);
+
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -471,7 +577,7 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(_isCorrect ? 'Excellent !' : 'Oups...', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: _isCorrect ? Colors.green : Colors.red)),
-                      Text(_isCorrect ? 'C\'est la bonne réponse.' : 'La réponse était : ${_exercises[_currentIndex]['correct_answer']}'),
+                      Text(_isCorrect ? 'C\'est la bonne réponse.' : 'La réponse était : ${currentEx?['correct_answer']}'),
                     ],
                   ),
                 ),
@@ -483,7 +589,9 @@ class _LessonViewScreenState extends State<LessonViewScreen> {
             width: double.infinity,
             height: 56,
             child: ElevatedButton(
-              onPressed: _selectedIndex == null ? null : (_isChecked ? _handleContinue : _handleVerify),
+              onPressed: _isChecked 
+                ? _handleContinue 
+                : (canVerify ? _handleVerify : null),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _isChecked 
                   ? (_isCorrect ? Colors.green : Colors.red) 

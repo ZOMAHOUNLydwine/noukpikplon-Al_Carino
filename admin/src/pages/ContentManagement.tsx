@@ -421,11 +421,31 @@ function LessonModal({ lesson, onClose, onSave }: { lesson: any, onClose: () => 
   );
 }
 
-function SectionModal({ section, languages, levels, onClose, onSave }: { section?: any, languages: any[], levels: any[], onClose: () => void, onSave: (data: any) => void }) {
+function SectionModal({ 
+  section, 
+  languages, 
+  levels, 
+  defaultLanguageId,
+  defaultLevelId,
+  onClose, 
+  onSave 
+}: { 
+  section?: any, 
+  languages: any[], 
+  levels: any[], 
+  defaultLanguageId?: any,
+  defaultLevelId?: any,
+  onClose: () => void, 
+  onSave: (data: any) => void 
+}) {
   const [title, setTitle] = useState(section?.title || "");
   const [subtitle, setSubtitle] = useState(section?.subtitle || "");
-  const [languageId, setLanguageId] = useState(section?.language_id || (languages.length > 0 ? languages[0].id : ""));
-  const [levelId, setLevelId] = useState(section?.level_id || (levels.length > 0 ? levels[0].id : ""));
+  const [languageId, setLanguageId] = useState(
+    section?.language_id || defaultLanguageId || (languages.length > 0 ? languages[0].id : "")
+  );
+  const [levelId, setLevelId] = useState(
+    section?.level_id || defaultLevelId || (levels.length > 0 ? levels[0].id : "")
+  );
   const [order, setOrder] = useState(section?.order || 1);
   const [loading, setLoading] = useState(false);
 
@@ -439,8 +459,8 @@ function SectionModal({ section, languages, levels, onClose, onSave }: { section
       const payload = { 
         title, 
         subtitle, 
-        language_id: parseInt(languageId), 
-        level_id: parseInt(levelId), 
+        language_id: languageId ? parseInt(languageId.toString()) : null, 
+        level_id: levelId ? parseInt(levelId.toString()) : null, 
         order 
       };
       let response;
@@ -494,17 +514,17 @@ function SectionModal({ section, languages, levels, onClose, onSave }: { section
             <div>
               <label className="block text-sm font-semibold text-brand-text/70 mb-2">Langue</label>
               <Select 
-                options={languages.map(l => ({ value: l.id, label: l.name }))} 
-                value={languageId} 
-                onChange={setLanguageId} 
+                options={languages.map(l => ({ value: l.id.toString(), label: l.name }))} 
+                value={languageId?.toString() || ""} 
+                onChange={(val) => setLanguageId(parseInt(val))} 
               />
             </div>
             <div>
               <label className="block text-sm font-semibold text-brand-text/70 mb-2">Niveau</label>
               <Select 
-                options={levels.map(l => ({ value: l.id, label: l.code.toUpperCase() }))} 
-                value={levelId} 
-                onChange={setLevelId} 
+                options={levels.map(l => ({ value: l.id.toString(), label: l.code.toUpperCase() }))} 
+                value={levelId?.toString() || ""} 
+                onChange={(val) => setLevelId(parseInt(val))} 
               />
             </div>
           </div>
@@ -972,6 +992,8 @@ export default function ContentManagement() {
           section={editingSection}
           languages={languages}
           levels={levels}
+          defaultLanguageId={selectedLanguage}
+          defaultLevelId={selectedLevel}
           onClose={() => {
             setIsSectionModalOpen(false);
             setEditingSection(null);

@@ -10,3 +10,12 @@ alembic
 psycopg2-binary
 aiosmtplib
 cloudinary
+
+# Reconnaissance vocale (ASR) locale
+faster-whisper
+transformers
+torch
+torchaudio
+librosa
+soundfile
+tqdm
