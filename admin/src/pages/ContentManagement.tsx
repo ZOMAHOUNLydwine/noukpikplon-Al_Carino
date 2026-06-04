@@ -603,6 +603,12 @@ export default function ContentManagement() {
     }
   }, [selectedLanguage, selectedLevel]);
 
+  useEffect(() => {
+    if (selectedLesson) {
+      fetchExercises(selectedLesson.id);
+    }
+  }, [selectedLesson]);
+
   const fetchInitialData = async () => {
     setLoading(true);
     try {
