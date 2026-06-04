@@ -38,6 +38,7 @@ class ExerciseContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final type = exercise['type'] ?? 'IMAGE_SELECT';
     final String? audioUrl = exercise['audio_url'];
+    final String? imageUrl = exercise['image_url'];
 
     return Column(
       children: [
@@ -58,6 +59,39 @@ class ExerciseContent extends StatelessWidget {
                   ],
                 ),
                 child: const Icon(Icons.volume_up, color: Colors.white, size: 32),
+              ),
+            ),
+          ),
+        if (imageUrl != null && imageUrl.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 24.0),
+            child: Container(
+              height: 200,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.08), 
+                    blurRadius: 16, 
+                    offset: const Offset(0, 8)
+                  )
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: Image.network(
+                  imageUrl, 
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      color: AppColors.surfaceContainerHigh,
+                      child: const Center(
+                        child: Icon(Icons.broken_image_outlined, color: AppColors.onSurfaceVariant),
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ),

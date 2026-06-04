@@ -13,6 +13,7 @@ function ExerciseBuilderModal({ testId, initialData, onClose, onSave }: { testId
   const [options, setOptions] = useState<any[]>(initialData?.options || []);
   const [translation, setTranslation] = useState(initialData?.options?.translation || '');
   const [audioUrl, setAudioUrl] = useState(initialData?.audio_url || '');
+  const [imageUrl, setImageUrl] = useState(initialData?.image_url || '');
   const [loading, setLoading] = useState(false);
 
   const addOption = () => setOptions([...options, { text: '', image_url: '' }]);
@@ -32,6 +33,7 @@ function ExerciseBuilderModal({ testId, initialData, onClose, onSave }: { testId
         question,
         correct_answer: correctAnswer,
         audio_url: audioUrl,
+        image_url: imageUrl,
         order: initialData?.order || 0,
       };
 
@@ -168,15 +170,24 @@ function ExerciseBuilderModal({ testId, initialData, onClose, onSave }: { testId
               </div>
             )}
 
-            {(type === 'LISTEN' || type === 'SPEAK') && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-bold text-brand-text mb-2">Fichier Audio</label>
+                <label className="block text-sm font-bold text-brand-text mb-2">Fichier Audio (Optionnel)</label>
                 <MediaUpload 
                   value={audioUrl}
                   onChange={setAudioUrl}
+                  type="audio"
                 />
               </div>
-            )}
+              <div>
+                <label className="block text-sm font-bold text-brand-text mb-2">Image de l'exercice (Optionnel)</label>
+                <MediaUpload 
+                  value={imageUrl}
+                  onChange={setImageUrl}
+                  type="image"
+                />
+              </div>
+            </div>
           </div>
         </div>
 

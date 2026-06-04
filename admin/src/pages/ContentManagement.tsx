@@ -43,6 +43,7 @@ function ExerciseBuilderModal({ lessonId, initialData, onClose, onSave }: { less
   const [options, setOptions] = useState<any[]>(initialData?.options || []);
   const [translation, setTranslation] = useState(initialData?.options?.translation || '');
   const [audioUrl, setAudioUrl] = useState(initialData?.audio_url || '');
+  const [imageUrl, setImageUrl] = useState(initialData?.image_url || '');
   const [difficulty, setDifficulty] = useState(initialData?.difficulty || '');
   const [levels, setLevels] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -78,6 +79,7 @@ function ExerciseBuilderModal({ lessonId, initialData, onClose, onSave }: { less
         question,
         correct_answer: correctAnswer,
         audio_url: audioUrl,
+        image_url: imageUrl,
         difficulty,
         order: initialData?.order || 0,
       };
@@ -95,6 +97,7 @@ function ExerciseBuilderModal({ lessonId, initialData, onClose, onSave }: { less
       } else {
         response = await api.post(`/learning/lessons/${lessonId}/exercises`, payload);
       }
+      onSave(response.data);
       onClose();
       toast.success("Exercice enregistré !");
     } catch (err) {
@@ -148,12 +151,20 @@ function ExerciseBuilderModal({ lessonId, initialData, onClose, onSave }: { less
               />
             </div>
 
-            <MediaUpload 
-              label="Audio de l'exercice (Optionnel)"
-              value={audioUrl}
-              onChange={setAudioUrl}
-              type="audio"
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <MediaUpload 
+                label="Audio de l'exercice (Optionnel)"
+                value={audioUrl}
+                onChange={setAudioUrl}
+                type="audio"
+              />
+              <MediaUpload 
+                label="Image de l'exercice (Optionnel)"
+                value={imageUrl}
+                onChange={setImageUrl}
+                type="image"
+              />
+            </div>
             <div>
               <label className="block text-sm font-semibold text-brand-text/70 mb-2">
                 {type === 'IMAGE_SELECT' ? 'Question / Instruction' : 
