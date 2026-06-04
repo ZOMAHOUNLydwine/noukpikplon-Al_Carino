@@ -805,6 +805,15 @@ export default function ContentManagement() {
             }}
           />
         )}
+
+        <ConfirmModal 
+          isOpen={confirmConfig.isOpen}
+          title={confirmConfig.title}
+          message={confirmConfig.message}
+          onConfirm={confirmConfig.onConfirm}
+          onCancel={() => setConfirmConfig({ isOpen: false, title: "", message: "", onConfirm: () => {} })}
+          loading={confirmConfig.loading}
+        />
       </div>
     );
   }
