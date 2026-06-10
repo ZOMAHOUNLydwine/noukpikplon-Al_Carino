@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
 class UserService {
-  static const String baseUrl = 'https://delia-widowly-architecturally.ngrok-free.dev/api/v1';
+  static const String baseUrl = 'https://lingua-651d.onrender.com/api/v1';
 
   static Future<Map<String, dynamic>> getCloudinarySignature(String token) async {
     try {

@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'auth_service.dart';
 
 class LearningService {
-  static const String baseUrl = 'https://delia-widowly-architecturally.ngrok-free.dev/api/v1/learning';
+  static const String baseUrl = 'https://lingua-651d.onrender.com/api/v1/learning';
 
   static Future<List<dynamic>> getSections() async {
     final response = await http.get(

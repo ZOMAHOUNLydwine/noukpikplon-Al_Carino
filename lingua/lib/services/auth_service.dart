@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService {
   // Pour l'émulateur Android, 10.0.2.2 pointe vers le localhost de la machine hôte
-  static const String baseUrl = 'https://delia-widowly-architecturally.ngrok-free.dev/api/v1';
+  static const String baseUrl = 'https://lingua-651d.onrender.com/api/v1';
   static String? token;
 
   static Future<void> init() async {
