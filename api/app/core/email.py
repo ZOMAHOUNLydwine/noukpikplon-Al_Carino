@@ -1,42 +1,40 @@
-import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
+import requests
 from app.core.config import settings
 
 def send_email(email_to: str, subject: str, body: str):
-    """Envoie un email via SMTP."""
-    # Ces variables doivent être définies dans le fichier .env
-    smtp_host = getattr(settings, "SMTP_HOST", "smtp.gmail.com")
-    smtp_port = getattr(settings, "SMTP_PORT", 587)
-    smtp_user = getattr(settings, "SMTP_USER", None)
-    smtp_pass = getattr(settings, "SMTP_PASS", None)
+    """Envoie un email via l'API Brevo."""
+    api_key = getattr(settings, "BREVO_API_KEY", None)
 
-    if not smtp_user or not smtp_pass:
-        print(f"DEBUG: Email non envoyé à {email_to} (SMTP non configuré)")
+    if not api_key:
+        print(f"DEBUG: Email non envoyé à {email_to} (Clé API Brevo non configurée)")
         print(f"Sujet: {subject}")
         print(f"Corps: {body}")
         return
 
-    from_email = getattr(settings, "EMAILS_FROM_EMAIL", smtp_user)
+    from_email = getattr(settings, "EMAILS_FROM_EMAIL", "contact@lingua.com")
 
-    message = MIMEMultipart()
-    message["From"] = from_email
-    message["To"] = email_to
-    message["Subject"] = subject
-    message.attach(MIMEText(body, "plain"))
+    url = "https://api.brevo.com/v3/smtp/email"
+    headers = {
+        "accept": "application/json",
+        "api-key": api_key,
+        "content-type": "application/json"
+    }
+    
+    payload = {
+        "sender": {"email": from_email, "name": "Lingua"},
+        "to": [{"email": email_to}],
+        "subject": subject,
+        "textContent": body
+    }
 
     try:
-        if smtp_port == 465:
-            with smtplib.SMTP_SSL(smtp_host, smtp_port) as server:
-                server.login(smtp_user, smtp_pass)
-                server.send_message(message)
-        else:
-            with smtplib.SMTP(smtp_host, smtp_port) as server:
-                server.starttls()
-                server.login(smtp_user, smtp_pass)
-                server.send_message(message)
-    except Exception as e:
+        response = requests.post(url, json=payload, headers=headers)
+        response.raise_for_status()
+        print(f"Email envoyé avec succès à {email_to}")
+    except requests.exceptions.RequestException as e:
         print(f"Erreur lors de l'envoi de l'email: {e}")
+        if e.response is not None:
+            print(f"Détails de l'erreur: {e.response.text}")
 
 def send_otp_email(email_to: str, otp_code: str):
     subject = "Votre code de vérification Lingua"

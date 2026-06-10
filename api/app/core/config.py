@@ -8,10 +8,7 @@ class Settings(BaseSettings):
     
     DATABASE_URL: str
     
-    SMTP_HOST: str = "smtp.gmail.com"
-    SMTP_PORT: int = 587
-    SMTP_USER: Optional[str] = None
-    SMTP_PASS: Optional[str] = None
+    BREVO_API_KEY: Optional[str] = None
     EMAILS_FROM_EMAIL: Optional[str] = None
 
     CLOUDINARY_CLOUD_NAME: Optional[str] = None
